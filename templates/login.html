@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Login</h2>
+    <p class="card-sub">Enter your account to access uploads, backups, and downloads.</p>
+  </div>
+
+  <div class="card-body">
+    <form class="form" method="POST">
+      <div class="grid-2">
+        <div>
+          <div class="label">Username</div>
+          <input class="input" name="username" required placeholder="e.g. admin">
+        </div>
+        <div>
+          <div class="label">Password</div>
+          <input class="input" name="password" type="password" required placeholder="••••••••">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" type="submit">Login</button>
+      </div>
+
+      <div class="meta">
+        <span class="pill">Default: admin / admin123</span>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

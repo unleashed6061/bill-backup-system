@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Dashboard</h2>
+    <p class="card-sub">
+      Upload bills. Files are saved in main storage and replicated to replica + USB (if mounted),
+      and backed up to Google Drive every 5 minutes.
+    </p>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/backup-now">Backup Now (Google Drive)</a>
+      <a class="btn" href="/download-backup-zip">Download Backup ZIP</a>
+      <a class="btn" href="/backup-logs">View Backup Logs</a>
+      <a class="btn" href="/download-backup-log">Download Backup Log</a>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <form class="form" method="POST" enctype="multipart/form-data">
+      <div>
+        <div class="label">Select bill file (pdf/jpg/png/doc/docx/xlsx)</div>
+        <input class="file" type="file" name="billfile" required>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="submit">Upload Bill</button>
+      </div>
+    </form>
+
+    <div style="margin-top:18px;">
+      <h3 style="margin:0 0 8px;">Recent Bills</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Uploaded By</th>
+              <th>Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in bills %}
+              <tr>
+                <td>{{ b["filename"] }}</td>
+                <td>{{ b["uploaded_by"] }}</td>
+                <td>{{ b["created_at"] }}</td>
+                <td><a class="link" href="/download/{{ b['filename'] }}">Download</a></td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="4">No bills uploaded yet.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

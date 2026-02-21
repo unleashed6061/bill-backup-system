@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title if title else "Bill Storage System" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span>Bill Storage System</span>
+        <span class="badge">Main + Replica + Google Drive</span>
+      </div>
+
+      {% if session.get("user") %}
+        <div class="meta">
+          <span class="pill">User: <b>{{ session.get("user") }}</b></span>
+          <a class="btn btn-danger" href="/logout">Logout</a>
+        </div>
+      {% else %}
+        <div class="meta">
+          <span class="pill">Secure Login</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ 'alert-success' if category=='success' else 'alert-error' if category=='error' else '' }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+  </div>
+
+</body>
+</html>
